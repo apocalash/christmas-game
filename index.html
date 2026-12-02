@@ -1,0 +1,813 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Midnight Vault: Crack the 2027 Code</title>
+  <style>
+    :root {
+      --bg-dark: #0b132b;
+      --card-bg: #16213e;
+      --gold: #f5b700;
+      --gold-light: #ffe066;
+      --crimson: #e63946;
+      --emerald: #2ec4b6;
+      --text-light: #f8f9fa;
+      --text-muted: #adb5bd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b2a4a 0%, var(--bg-dark) 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: rgba(255, 255, 255, 0.25);
+      font-size: 1rem;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh);
+      }
+    }
+
+    .game-container {
+      background: var(--card-bg);
+      border: 2px solid rgba(245, 183, 0, 0.35);
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      padding: 32px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 25px rgba(245, 183, 0, 0.12);
+      position: relative;
+      z-index: 10;
+    }
+
+    .hud-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 19, 43, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pin-tracker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pin-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .pin-slot {
+      width: 28px;
+      height: 34px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 183, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--gold);
+      transition: all 0.3s ease;
+    }
+
+    .pin-slot.unlocked {
+      background: rgba(46, 196, 182, 0.2);
+      border-color: var(--emerald);
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .badge-gold { background: rgba(245, 183, 0, 0.2); color: var(--gold-light); border: 1px solid var(--gold); }
+    .badge-red { background: rgba(230, 57, 70, 0.2); color: #ff8fa3; border: 1px solid var(--crimson); }
+    .badge-green { background: rgba(46, 196, 182, 0.2); color: #80ffdb; border: 1px solid var(--emerald); }
+
+    h1 {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #fff, var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-size: 1rem;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(11, 19, 43, 0.85);
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 16px;
+      outline: none;
+    }
+
+    .name-input:focus {
+      border-color: var(--gold);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-light);
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(245, 183, 0, 0.18);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), #b5179e);
+      border: none;
+      text-align: center;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 20px rgba(230, 57, 70, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--crimson), #b5179e);
+      filter: brightness(1.25);
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #06d6a0, #118ab2);
+      border: none;
+      text-align: center;
+      color: #071921;
+      font-weight: 800;
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, #06d6a0, #118ab2);
+      filter: brightness(1.25);
+      transform: translateY(-2px);
+    }
+
+    .clue-box {
+      background: rgba(46, 196, 182, 0.12);
+      border: 2px dashed var(--emerald);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .big-digit {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold);
+      display: block;
+      margin-top: 6px;
+      text-shadow: 0 0 15px rgba(245, 183, 0, 0.5);
+    }
+
+    .vault-input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .vault-input {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.6rem;
+      letter-spacing: 10px;
+      text-align: center;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: rgba(11, 19, 43, 0.9);
+      color: var(--gold-light);
+      outline: none;
+    }
+
+    .error-msg {
+      color: #ff758f;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      display: none;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+      border-color: var(--crimson) !important;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: rgba(11, 19, 43, 0.75);
+      border: 1px solid rgba(245, 183, 0, 0.3);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .sheet-status {
+      font-size: 0.85rem;
+      color: #80ffdb;
+      text-align: center;
+      margin-bottom: 16px;
+      min-height: 20px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="game-container" id="game-card">
+    <div class="hud-bar" id="hud" style="display: none;">
+      <div class="timer-box">⏱️ <span id="timer-display">00:00.0</span></div>
+      <div class="pin-tracker">
+        <span class="pin-label">PIN:</span>
+        <div class="pin-slot" id="slot-0">?</div>
+        <div class="pin-slot" id="slot-1">?</div>
+        <div class="pin-slot" id="slot-2">?</div>
+        <div class="pin-slot" id="slot-3">?</div>
+      </div>
+    </div>
+
+    <div id="screen-content"></div>
+  </div>
+
+  <script>
+    // --- PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE ---
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyuMe6U5l5HRy1nbAmWHPMaryNjmYwCSgiujsFlNM7YK6e5AwI9mQI7mNwULpzMvmXhFQ/exec";
+
+    // --- GAME DATA & BRANCHING CONFIGURATION ---
+    const puzzles = [
+      {
+        id: 1,
+        badge: "Puzzle 1 of 4 • Holiday Classic",
+        question: "In the classic holiday song 'Rudolph the Red-Nosed Reindeer', what did the other reindeer NOT let Rudolph do because of his shiny nose?",
+        options: [
+          { text: "Pull Santa's sleigh", correct: false },
+          { text: "Join in any reindeer games", correct: true },
+          { text: "Eat Christmas cookies", correct: false }
+        ],
+        wrongTitle: "🚨 Alarm Triggered!",
+        wrongHint: "Not quite! Remember the famous lyric: 'All of the other reindeer used to laugh and call him names / They never let poor Rudolph...'",
+        unlockedExplanation: "Spot on! '...join in any reindeer games.'",
+        digit: "2"
+      },
+      {
+        id: 2,
+        badge: "Puzzle 2 of 4 • Midnight Around the World",
+        question: "In Spain and several Latin American countries, what do people eat 12 of—one at each chime of the clock at midnight on New Year's Eve—for good luck?",
+        options: [
+          { text: "12 Grapes", correct: true },
+          { text: "12 Almonds", correct: false },
+          { text: "12 Olives", correct: false }
+        ],
+        wrongTitle: "🚨 Buzzer! Wrong Snack",
+        wrongHint: "Oops! That’s not the traditional midnight lucky charm in Spain. Think sweet fruit!",
+        unlockedExplanation: "Delicious and lucky! Eating 12 grapes at midnight is the tradition.",
+        digit: "0"
+      },
+      {
+        id: 3,
+        badge: "Puzzle 3 of 4 • The Twelve Days Riddle",
+        question: "In the song 'The Twelve Days of Christmas', if you add up ONLY the 'Golden Rings' and the 'French Hens' gifted on their respective days, what number do you get?",
+        options: [
+          { text: "7", correct: false },
+          { text: "8", correct: true },
+          { text: "9", correct: false }
+        ],
+        wrongTitle: "🚨 Vault Jammed! Check Your Math",
+        wrongHint: "Sing the song in your head: 'Five golden rings... three French hens...' Add those two numbers together!",
+        unlockedExplanation: "Nailed it! 5 golden rings + 3 French hens = 8.",
+        digit: "2"
+      },
+      {
+        id: 4,
+        badge: "Puzzle 4 of 4 • The Final Countdown",
+        question: "Which country is famously one of the very first places on Earth to welcome the New Year every December 31st?",
+        options: [
+          { text: "Brazil", correct: false },
+          { text: "Kiribati (Line Islands)", correct: true },
+          { text: "Iceland", correct: false }
+        ],
+        wrongTitle: "🚨 Time Zone Error!",
+        wrongHint: "Wrong side of the International Date Line! Think remote Pacific Ocean islands.",
+        unlockedExplanation: "You did it! Kiribati's Line Islands are among the first to ring in the New Year.",
+        digit: "7"
+      }
+    ];
+
+    const FINAL_CODE = "2027";
+
+    // --- GAME STATE ---
+    let playerName = "NDH-User";
+    let currentPuzzleIndex = 0;
+    let unlockedDigits = [null, null, null, null];
+    let wrongAttempts = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let finalTimeFormatted = "00:00.0";
+    let finalSeconds = 0;
+
+    const screenEl = document.getElementById("screen-content");
+    const hudEl = document.getElementById("hud");
+    const cardEl = document.getElementById("game-card");
+
+    // --- SHEET NAME CHECK ---
+    let sheetNames = null; // null = not yet loaded
+
+    async function preloadSheetNames() {
+      if (!SHEET_WEBHOOK_URL) { sheetNames = []; return; }
+      try {
+        const res = await fetch(`${SHEET_WEBHOOK_URL}?action=list`);
+        const data = await res.json();
+        sheetNames = (data.names || []).map(n => n.trim().toLowerCase());
+      } catch {
+        sheetNames = []; // couldn't reach sheet — fall back to localStorage only
+      }
+    }
+    preloadSheetNames(); // fire immediately on page load
+
+    function isNameTaken(name) {
+      const lower = name.trim().toLowerCase();
+      // check localStorage
+      const local = JSON.parse(localStorage.getItem("completedPlayers") || "[]");
+      if (local.some(n => n.toLowerCase() === lower)) return true;
+      // check preloaded sheet list
+      if (sheetNames !== null) return sheetNames.includes(lower);
+      return false;
+    }
+
+    function debounce(fn, delay) {
+      let timer;
+      return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+    }
+
+    async function checkNameInSheet(name) {
+      // If list is preloaded use it, otherwise do a single lookup
+      if (sheetNames !== null) return sheetNames.includes(name.trim().toLowerCase());
+      if (!SHEET_WEBHOOK_URL) return false;
+      try {
+        const res = await fetch(`${SHEET_WEBHOOK_URL}?name=${encodeURIComponent(name)}`);
+        const data = await res.json();
+        return data.exists === true;
+      } catch {
+        return false;
+      }
+    }
+
+    function createSnow() {
+      const flakes = ["❄", "✦", "•"];
+      for (let i = 0; i < 24; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = flakes[i % flakes.length];
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.animationDuration = (5 + Math.random() * 8) + "s";
+        flake.style.animationDelay = Math.random() * 5 + "s";
+        flake.style.fontSize = (0.7 + Math.random() * 0.8) + "rem";
+        document.body.appendChild(flake);
+      }
+    }
+    createSnow();
+
+    function startTimer() {
+      startTime = performance.now();
+      timerInterval = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        finalSeconds = Number(elapsed.toFixed(1));
+        finalTimeFormatted = formatTime(elapsed);
+        document.getElementById("timer-display").textContent = finalTimeFormatted;
+      }, 100);
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      const elapsed = (performance.now() - startTime) / 1000;
+      finalSeconds = Number(elapsed.toFixed(1));
+      finalTimeFormatted = formatTime(elapsed);
+    }
+
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60).toString().padStart(2, "0");
+      const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
+      const tenths = Math.floor((seconds * 10) % 10);
+      return `${mins}:${secs}.${tenths}`;
+    }
+
+    function updatePinHUD() {
+      unlockedDigits.forEach((digit, idx) => {
+        const slot = document.getElementById(`slot-${idx}`);
+        if (digit !== null) {
+          slot.textContent = digit;
+          slot.classList.add("unlocked");
+        } else {
+          slot.textContent = "?";
+          slot.classList.remove("unlocked");
+        }
+      });
+    }
+
+    function triggerShake() {
+      cardEl.classList.remove("shake");
+      void cardEl.offsetWidth;
+      cardEl.classList.add("shake");
+    }
+
+    function renderIntro() {
+      hudEl.style.display = "none";
+      screenEl.innerHTML = `
+        <span class="badge badge-gold">🎄 Holiday Special Challenge</span>
+        <h1>The Midnight Vault: Crack the 2027 Code</h1>
+        <p>Solve <strong>4 holiday &amp; New Year riddles</strong> to uncover the 4-digit PIN and unlock the vault before the clock runs up.</p>
+        <input type="text" id="player-name-input" class="name-input" placeholder="Enter your name or nickname (optional)..." maxlength="40" />
+        <p id="name-warning" style="color: #ff758f; font-size: 0.88rem; display: none; margin-bottom: 12px; font-weight: 600; text-align: center;">⚠️ This name has already completed the challenge. Try a different name.</p>
+        <button class="btn btn-primary" id="start-btn" onclick="startGame()">🔓 Start the Heist &amp; Timer</button>
+      `;
+
+      const nameInput = document.getElementById("player-name-input");
+      const warning = document.getElementById("name-warning");
+      const startBtn = document.getElementById("start-btn");
+
+      const checkName = debounce(async () => {
+        const val = nameInput.value.trim() || "Anonymous";
+        const alreadyPlayed = isNameTaken(val) || await checkNameInSheet(val);
+
+        if (alreadyPlayed) {
+          warning.textContent = "⚠️ This name has already completed the challenge. Try a different name.";
+          warning.style.display = "block";
+          startBtn.disabled = true;
+          startBtn.style.opacity = "0.5";
+          startBtn.style.cursor = "not-allowed";
+        } else {
+          warning.style.display = "none";
+          startBtn.disabled = false;
+          startBtn.style.opacity = "1";
+          startBtn.style.cursor = "pointer";
+        }
+      }, 300);
+
+      nameInput.addEventListener("input", checkName);
+    }
+
+    async function startGame() {
+      const nameInput = document.getElementById("player-name-input");
+      const enteredName = nameInput ? nameInput.value.trim() : "";
+      playerName = enteredName || "Anonymous";
+
+      // Final validation — localStorage + preloaded sheet list, then live check as fallback
+      let alreadyPlayed = isNameTaken(playerName);
+      if (!alreadyPlayed) alreadyPlayed = await checkNameInSheet(playerName);
+
+      if (alreadyPlayed) {
+        renderAlreadyPlayed();
+        return;
+      }
+
+      currentPuzzleIndex = 0;
+      unlockedDigits = [null, null, null, null];
+      wrongAttempts = 0;
+      updatePinHUD();
+      hudEl.style.display = "flex";
+      startTimer();
+      renderPuzzle(0);
+    }
+
+    function renderPuzzle(index) {
+      const p = puzzles[index];
+      const optionsHTML = p.options
+        .map((opt) => `<button class="btn" onclick="handleAnswer(${index}, ${opt.correct})">${opt.text}</button>`)
+        .join("");
+
+      screenEl.innerHTML = `
+        <span class="badge badge-gold">${p.badge}</span>
+        <h2>${p.question}</h2>
+        <div class="options-list">${optionsHTML}</div>
+      `;
+    }
+
+    function handleAnswer(index, isCorrect) {
+      if (isCorrect) {
+        unlockedDigits[index] = puzzles[index].digit;
+        updatePinHUD();
+        renderClueUnlocked(index);
+      } else {
+        wrongAttempts++;
+        triggerShake();
+        renderWrongScreen(index);
+      }
+    }
+
+    function renderWrongScreen(index) {
+      const p = puzzles[index];
+      screenEl.innerHTML = `
+        <span class="badge badge-red">Lockout Warning</span>
+        <h2>${p.wrongTitle}</h2>
+        <p>${p.wrongHint}</p>
+        <button class="btn btn-primary" onclick="renderPuzzle(${index})">↩️ Try Puzzle ${p.id} Again</button>
+      `;
+    }
+
+    function renderClueUnlocked(index) {
+      const p = puzzles[index];
+      const isLast = index === puzzles.length - 1;
+      const nextBtnText = isLast ? "🔐 Proceed to the Midnight Vault" : `➡️ Unlock Puzzle ${index + 2}`;
+      const nextAction = isLast ? "renderVault()" : `renderPuzzle(${index + 1})`;
+
+      screenEl.innerHTML = `
+        <span class="badge badge-green">✅ Lock ${p.id} Opened</span>
+        <h2>Click! Clue #${p.id} Unlocked</h2>
+        <p>${p.unlockedExplanation}</p>
+        <div class="clue-box">
+          <span>Your Digit #${p.id} is:</span>
+          <span class="big-digit">${p.digit}</span>
+        </div>
+        <button class="btn btn-success" onclick="${nextAction}">${nextBtnText}</button>
+      `;
+    }
+
+    function renderVault() {
+      screenEl.innerHTML = `
+        <span class="badge badge-gold">🏆 Final Stage</span>
+        <h2>THE MIDNIGHT VAULT</h2>
+        <p>Combine the 4 digits you unlocked and enter the PIN to open the 2027 Time Capsule!</p>
+        <div class="vault-input-group">
+          <input type="text" id="vault-pin-input" class="vault-input" maxlength="4" placeholder="••••" inputmode="numeric" />
+        </div>
+        <div class="error-msg" id="vault-error">❌ Incorrect PIN! Check your 4 unlocked digits above.</div>
+        <button class="btn btn-primary" onclick="checkVaultCode()">🔓 Unlock Vault &amp; Stop Timer</button>
+      `;
+
+      const input = document.getElementById("vault-pin-input");
+      input.focus();
+      input.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") checkVaultCode();
+      });
+    }
+
+    function checkVaultCode() {
+      const val = document.getElementById("vault-pin-input").value.trim();
+      if (val === FINAL_CODE) {
+        stopTimer();
+        launchConfetti();
+
+        let rank;
+        if (finalSeconds < 15) rank = "Vault Phantom \uD83D\uDC7B";
+        else if (finalSeconds <= 25) rank = "Master Safecracker \u26A1";
+        else if (finalSeconds <= 35) rank = "Midnight Sprinter \uD83E\uDD42";
+        else if (finalSeconds <= 45) rank = "Holiday Sleuth \uD83D\uDD75\uFE0F";
+        else rank = "Festive Rookie \uD83C\uDF84";
+
+        renderVictory(rank);
+        logResultToSheet(rank);
+
+        // Lock this name from playing again
+        const completedPlayers = JSON.parse(localStorage.getItem("completedPlayers") || "[]");
+        if (!completedPlayers.some(n => n.toLowerCase() === playerName.toLowerCase())) {
+          completedPlayers.push(playerName);
+          localStorage.setItem("completedPlayers", JSON.stringify(completedPlayers));
+        }
+      } else {
+        triggerShake();
+        document.getElementById("vault-error").style.display = "block";
+      }
+    }
+
+    function logResultToSheet(rank) {
+      const statusEl = document.getElementById("sheet-status");
+      if (!SHEET_WEBHOOK_URL || SHEET_WEBHOOK_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+        if (statusEl) statusEl.textContent = "ℹ️ Add your Google Apps Script URL to log results to your sheet.";
+        return;
+      }
+
+      if (statusEl) statusEl.textContent = "Saving your time to the scoreboard...";
+
+      // mode: "no-cors" avoids browser CORS blocks on Google Apps Script redirects
+      fetch(SHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          playerName: playerName,
+          completionTime: finalTimeFormatted,
+          seconds: finalSeconds,
+          rank: rank,
+          wrongAttempts: wrongAttempts
+        })
+      })
+        .then(() => {
+          if (statusEl) statusEl.textContent = "✅ Score recorded in the spreadsheet!";
+        })
+        .catch(() => {
+          if (statusEl) statusEl.textContent = "⚠️ Could not reach spreadsheet right now.";
+        });
+    }
+
+    function renderVictory(rank) {
+      screenEl.innerHTML = `
+        <span class="badge badge-green">🎉 Vault Unlocked!</span>
+        <h1>Welcome to 2027, ${escapeHTML(playerName)}!</h1>
+        <p>You cracked Santa’s Midnight Vault and proved your holiday trivia mastery.</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value">⏱️ ${finalTimeFormatted}</div>
+            <div class="stat-label">Completion Time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">${rank}</div>
+            <div class="stat-label">Your Rank</div>
+          </div>
+        </div>
+        <div class="sheet-status" id="sheet-status"></div>
+        <button class="btn btn-success" id="copy-btn" onclick="copyShareText('${rank.replace(/'/g, "\\'")}')">📋 Copy Result to Share in Comments</button>
+      `;
+    }
+
+    function renderAlreadyPlayed() {
+      hudEl.style.display = "none";
+      screenEl.innerHTML = `
+        <span class="badge badge-red">🚫 One Try Per Player</span>
+        <h2>You've Already Cracked the Vault!</h2>
+        <p>Our records show that <strong>${escapeHTML(playerName)}</strong> has already completed this challenge. Each player only gets one shot at the vault.</p>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Think there's a mistake? Try a different name or nickname.</p>
+        <button class="btn btn-primary" onclick="renderIntro()">↩️ Go Back</button>
+      `;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function copyShareText(rank) {
+      const text = `🔓 ${playerName} cracked The Midnight Vault (Code: 2027) in ${finalTimeFormatted} and earned "${rank}"! Can you beat that time? 🎄🥂`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("copy-btn");
+        btn.textContent = "✅ Copied! Paste it in the comments!";
+      });
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#f5b700", "#e63946", "#2ec4b6", "#ffffff", "#ff9f1c"];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 8 + Math.random() * 6,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 2 + Math.random() * 4,
+        speedX: -2 + Math.random() * 4,
+        rot: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    renderIntro();
+  </script>
+</body>
+</html>
