@@ -1,31 +1,45 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Midnight Vault: Crack the 2027 Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0b132b;
-      --card-bg: #16213e;
-      --gold: #f5b700;
-      --gold-light: #ffe066;
-      --crimson: #e63946;
-      --emerald: #2ec4b6;
-      --text-light: #f8f9fa;
-      --text-muted: #adb5bd;
+      --ice: #F8FAFC;
+      --evergreen: #14532D;
+      --evergreen-mid: #166534;
+      --cranberry: #BE123C;
+      --cranberry-dark: #9f1239;
+      --gold: #D97706;
+      --gold-light: #FDE68A;
+      --text-dark: #111827;
+      --text-mid: #374151;
+      --text-muted: #6B7280;
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-blur: blur(24px) saturate(170%);
+      --glass-blur-sm: blur(14px) saturate(150%);
+      --r-xs: 10px;
+      --r-sm: 16px;
+      --r-md: 22px;
+      --r-lg: 32px;
+      --r-pill: 999px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top, #1b2a4a 0%, var(--bg-dark) 100%);
-      color: var(--text-light);
+      background: linear-gradient(145deg, #fce7ed 0%, #f8fafc 45%, #e6f4eb 100%);
+      color: var(--text-dark);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -35,41 +49,62 @@
       position: relative;
     }
 
+    /* Subtle diagonal plaid texture — very Christmas */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg,  rgba(190,18,60,0.04)  0px, rgba(190,18,60,0.04)  1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(-45deg, rgba(20,83,45,0.04)   0px, rgba(20,83,45,0.04)   1px, transparent 1px, transparent 28px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
     .snowflake {
       position: fixed;
       top: -10px;
-      color: rgba(255, 255, 255, 0.25);
       font-size: 1rem;
       user-select: none;
       pointer-events: none;
       animation: fall linear infinite;
+      z-index: 1;
+      opacity: 0.55;
     }
 
     @keyframes fall {
-      to {
-        transform: translateY(105vh);
-      }
+      to { transform: translateY(105vh); }
     }
 
+    /* ── Main card ── */
     .game-container {
-      background: var(--card-bg);
-      border: 2px solid rgba(245, 183, 0, 0.35);
-      border-radius: 20px;
+      background:
+        linear-gradient(rgba(255,255,255,0.96), rgba(255,255,255,0.96)) padding-box,
+        linear-gradient(135deg, var(--evergreen) 0%, var(--cranberry) 100%) border-box;
+      border: 2px solid transparent;
+      border-radius: var(--r-lg);
       max-width: 600px;
       width: 100%;
       padding: 32px 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 25px rgba(245, 183, 0, 0.12);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow:
+        0 20px 56px rgba(20, 83, 45, 0.12),
+        0 6px 20px rgba(190, 18, 60, 0.1);
       position: relative;
       z-index: 10;
     }
 
+    /* ── HUD ── */
     .hud-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(11, 19, 43, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: var(--glass-blur-sm);
+      -webkit-backdrop-filter: var(--glass-blur-sm);
+      border: 1px solid rgba(20, 83, 45, 0.15);
+      border-radius: var(--r-md);
       padding: 12px 16px;
       margin-bottom: 24px;
     }
@@ -80,7 +115,7 @@
       gap: 8px;
       font-weight: 700;
       font-size: 1.05rem;
-      color: var(--gold-light);
+      color: var(--evergreen);
       font-variant-numeric: tabular-nums;
     }
 
@@ -101,45 +136,62 @@
     .pin-slot {
       width: 28px;
       height: 34px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(245, 183, 0, 0.4);
+      border-radius: var(--r-xs);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(190, 18, 60, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       font-size: 1.1rem;
-      color: var(--gold);
+      color: var(--cranberry);
       transition: all 0.3s ease;
     }
 
     .pin-slot.unlocked {
-      background: rgba(46, 196, 182, 0.2);
-      border-color: var(--emerald);
-      color: #fff;
+      background: rgba(20, 83, 45, 0.1);
+      border-color: var(--evergreen);
+      color: var(--evergreen);
       transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(20, 83, 45, 0.25);
     }
 
+    /* ── Badges ── */
     .badge {
       display: inline-block;
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 5px 14px;
+      border-radius: var(--r-pill);
       font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1px;
       margin-bottom: 12px;
+      backdrop-filter: var(--glass-blur-sm);
+      -webkit-backdrop-filter: var(--glass-blur-sm);
     }
 
-    .badge-gold { background: rgba(245, 183, 0, 0.2); color: var(--gold-light); border: 1px solid var(--gold); }
-    .badge-red { background: rgba(230, 57, 70, 0.2); color: #ff8fa3; border: 1px solid var(--crimson); }
-    .badge-green { background: rgba(46, 196, 182, 0.2); color: #80ffdb; border: 1px solid var(--emerald); }
+    .badge-gold {
+      background: rgba(217, 119, 6, 0.1);
+      color: #92400E;
+      border: 1px solid rgba(217, 119, 6, 0.32);
+    }
+    .badge-red {
+      background: rgba(190, 18, 60, 0.08);
+      color: var(--cranberry-dark);
+      border: 1px solid rgba(190, 18, 60, 0.3);
+    }
+    .badge-green {
+      background: rgba(20, 83, 45, 0.08);
+      color: var(--evergreen);
+      border: 1px solid rgba(20, 83, 45, 0.28);
+    }
 
+    /* ── Typography ── */
     h1 {
       font-size: 1.85rem;
       line-height: 1.25;
       margin-bottom: 12px;
-      background: linear-gradient(90deg, #fff, var(--gold-light));
+      background: linear-gradient(100deg, var(--evergreen) 0%, var(--cranberry) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -147,7 +199,7 @@
     h2 {
       font-size: 1.4rem;
       margin-bottom: 12px;
-      color: #fff;
+      color: var(--text-dark);
     }
 
     p {
@@ -157,35 +209,45 @@
       font-size: 1rem;
     }
 
+    /* ── Inputs ── */
     .name-input {
       width: 100%;
       padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(11, 19, 43, 0.85);
-      color: #fff;
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(20, 83, 45, 0.2);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: var(--glass-blur-sm);
+      -webkit-backdrop-filter: var(--glass-blur-sm);
+      color: var(--text-dark);
       font-size: 1rem;
       margin-bottom: 16px;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+
+    .name-input::placeholder { color: var(--text-muted); }
 
     .name-input:focus {
-      border-color: var(--gold);
+      border-color: var(--cranberry);
+      box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.1);
     }
 
+    /* ── Option buttons ── */
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
       width: 100%;
       padding: 15px 18px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-light);
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(20, 83, 45, 0.16);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: var(--glass-blur-sm);
+      -webkit-backdrop-filter: var(--glass-blur-sm);
+      color: var(--evergreen);
       font-size: 1rem;
       font-weight: 600;
       text-align: left;
@@ -194,45 +256,52 @@
     }
 
     .btn:hover {
-      background: rgba(245, 183, 0, 0.18);
-      border-color: var(--gold);
+      background: rgba(20, 83, 45, 0.08);
+      border-color: rgba(20, 83, 45, 0.38);
       transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.1);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--crimson), #b5179e);
-      border: none;
+      background: linear-gradient(135deg, var(--cranberry), var(--cranberry-dark));
+      border: 1px solid rgba(255, 255, 255, 0.25);
       text-align: center;
+      color: #fff;
       font-size: 1.05rem;
       letter-spacing: 0.5px;
-      box-shadow: 0 6px 20px rgba(230, 57, 70, 0.35);
+      box-shadow: 0 6px 24px rgba(190, 18, 60, 0.3), inset 0 1px 0 rgba(255,255,255,0.18);
     }
 
     .btn-primary:hover {
-      background: linear-gradient(135deg, var(--crimson), #b5179e);
-      filter: brightness(1.25);
-      border-color: transparent;
+      background: linear-gradient(135deg, var(--cranberry), var(--cranberry-dark));
+      filter: brightness(1.12);
       transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(190, 18, 60, 0.38);
     }
 
     .btn-success {
-      background: linear-gradient(135deg, #06d6a0, #118ab2);
-      border: none;
+      background: linear-gradient(135deg, var(--evergreen), var(--evergreen-mid));
+      border: 1px solid rgba(255, 255, 255, 0.2);
       text-align: center;
-      color: #071921;
+      color: #fff;
       font-weight: 800;
+      box-shadow: 0 6px 24px rgba(20, 83, 45, 0.28), inset 0 1px 0 rgba(255,255,255,0.15);
     }
 
     .btn-success:hover {
-      background: linear-gradient(135deg, #06d6a0, #118ab2);
-      filter: brightness(1.25);
+      background: linear-gradient(135deg, var(--evergreen), var(--evergreen-mid));
+      filter: brightness(1.15);
       transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(20, 83, 45, 0.35);
     }
 
+    /* ── Clue box ── */
     .clue-box {
-      background: rgba(46, 196, 182, 0.12);
-      border: 2px dashed var(--emerald);
-      border-radius: 14px;
+      background: rgba(20, 83, 45, 0.06);
+      border: 1px solid rgba(20, 83, 45, 0.22);
+      border-radius: var(--r-md);
+      backdrop-filter: var(--glass-blur-sm);
+      -webkit-backdrop-filter: var(--glass-blur-sm);
       padding: 20px;
       text-align: center;
       margin-bottom: 22px;
@@ -241,12 +310,13 @@
     .big-digit {
       font-size: 3rem;
       font-weight: 900;
-      color: var(--gold);
+      color: var(--cranberry);
       display: block;
       margin-top: 6px;
-      text-shadow: 0 0 15px rgba(245, 183, 0, 0.5);
+      text-shadow: 0 2px 16px rgba(190, 18, 60, 0.3);
     }
 
+    /* ── Vault input ── */
     .vault-input-group {
       display: flex;
       gap: 10px;
@@ -260,15 +330,17 @@
       letter-spacing: 10px;
       text-align: center;
       font-weight: 800;
-      border-radius: 12px;
-      border: 2px solid var(--gold);
-      background: rgba(11, 19, 43, 0.9);
-      color: var(--gold-light);
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(190, 18, 60, 0.38);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: var(--glass-blur-sm);
+      -webkit-backdrop-filter: var(--glass-blur-sm);
+      color: var(--cranberry);
       outline: none;
     }
 
     .error-msg {
-      color: #ff758f;
+      color: var(--cranberry-dark);
       font-size: 0.9rem;
       margin-bottom: 14px;
       display: none;
@@ -276,6 +348,7 @@
       font-weight: 600;
     }
 
+    /* ── Shake ── */
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       20%, 60% { transform: translateX(-8px); }
@@ -284,9 +357,10 @@
 
     .shake {
       animation: shake 0.4s ease;
-      border-color: var(--crimson) !important;
+      border-color: var(--cranberry) !important;
     }
 
+    /* ── Victory stats ── */
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -295,17 +369,19 @@
     }
 
     .stat-card {
-      background: rgba(11, 19, 43, 0.75);
-      border: 1px solid rgba(245, 183, 0, 0.3);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(20, 83, 45, 0.14);
+      border-radius: var(--r-md);
+      backdrop-filter: var(--glass-blur-sm);
+      -webkit-backdrop-filter: var(--glass-blur-sm);
       padding: 14px;
       text-align: center;
     }
 
     .stat-value {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      color: var(--gold-light);
+      color: var(--evergreen);
     }
 
     .stat-label {
@@ -317,7 +393,7 @@
 
     .sheet-status {
       font-size: 0.85rem;
-      color: #80ffdb;
+      color: var(--evergreen);
       text-align: center;
       margin-bottom: 16px;
       min-height: 20px;
@@ -325,10 +401,8 @@
 
     #confetti-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       pointer-events: none;
       z-index: 99;
     }
@@ -482,6 +556,7 @@
         const flake = document.createElement("div");
         flake.className = "snowflake";
         flake.textContent = flakes[i % flakes.length];
+        flake.style.color = i % 2 === 0 ? 'rgba(190,18,60,0.35)' : 'rgba(20,83,45,0.35)';
         flake.style.left = Math.random() * 100 + "vw";
         flake.style.animationDuration = (5 + Math.random() * 8) + "s";
         flake.style.animationDelay = Math.random() * 5 + "s";
@@ -537,24 +612,52 @@
     function renderIntro() {
       hudEl.style.display = "none";
       screenEl.innerHTML = `
-        <span class="badge badge-gold">🎄 Holiday Special Challenge</span>
+        <span class="badge badge-gold">\uD83C\uDF84 Holiday Special Challenge</span>
         <h1>The Midnight Vault: Crack the 2027 Code</h1>
-        <p>Solve <strong>4 holiday &amp; New Year riddles</strong> to uncover the 4-digit PIN and unlock the vault before the clock runs up.</p>
-        <input type="text" id="player-name-input" class="name-input" placeholder="Enter your name or nickname (optional)..." maxlength="40" />
-        <p id="name-warning" style="color: #ff758f; font-size: 0.88rem; display: none; margin-bottom: 12px; font-weight: 600; text-align: center;">⚠️ This name has already completed the challenge. Try a different name.</p>
-        <button class="btn btn-primary" id="start-btn" onclick="startGame()">🔓 Start the Heist &amp; Timer</button>
+        <p>A Christmas &amp; New Year trivia race. Solve all 4 puzzles, crack the vault PIN, and get the fastest time on the scoreboard.</p>
+
+        <div style="background: rgba(20,83,45,0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(20,83,45,0.18); border-radius: 22px; padding: 16px 20px; margin-bottom: 16px;">
+          <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: #14532D; font-weight: 700; margin-bottom: 10px;">How to Play</p>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+            <li style="color: #6B7280; font-size: 0.93rem;">\u23F1\uFE0F The timer starts the moment you click <strong style="color:#111827;">Start</strong> and stops only when you enter the correct vault PIN.</li>
+            <li style="color: #6B7280; font-size: 0.93rem;">\uD83E\uDDE9 Answer all <strong style="color:#111827;">4 holiday trivia questions</strong> to collect the 4 digits of the PIN.</li>
+            <li style="color: #6B7280; font-size: 0.93rem;">\uD83D\uDD10 Once all digits are unlocked, enter the <strong style="color:#111827;">4-digit PIN</strong> to open the Midnight Vault.</li>
+            <li style="color: #6B7280; font-size: 0.93rem;">\uD83C\uDFC6 The <strong style="color:#111827;">fastest correct time</strong> wins — wrong answers cost you precious seconds.</li>
+          </ul>
+        </div>
+
+        <div style="background: rgba(190,18,60,0.05); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(190,18,60,0.18); border-radius: 22px; padding: 14px 20px; margin-bottom: 20px;">
+          <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: #BE123C; font-weight: 700; margin-bottom: 8px;">Rules</p>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px;">
+            <li style="color: #6B7280; font-size: 0.9rem;">\uD83D\uDCCD Your <strong style="color:#111827;">name is required</strong> — it identifies you on the scoreboard.</li>
+            <li style="color: #6B7280; font-size: 0.9rem;">\uD83D\uDEAB <strong style="color:#111827;">One attempt per name.</strong> Once submitted, you cannot replay under the same name.</li>
+            <li style="color: #6B7280; font-size: 0.9rem;">\uD83D\uDD04 Wrong answers can be retried, but the timer keeps running.</li>
+          </ul>
+        </div>
+
+        <label style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #14532D; font-weight: 700; margin-bottom: 8px;">
+          Your Name <span style="color: #BE123C;">*</span>
+        </label>
+        <input type="text" id="player-name-input" class="name-input" placeholder="Enter your name or nickname..." maxlength="40" style="margin-bottom: 8px;" />
+        <p id="name-warning" style="color: #BE123C; font-size: 0.88rem; display: none; margin-bottom: 12px; font-weight: 600; text-align: center;"></p>
+        <button class="btn btn-primary" id="start-btn" onclick="startGame()" disabled style="opacity: 0.5; cursor: not-allowed;">\uD83D\uDD13 Start the Heist &amp; Timer</button>
       `;
 
       const nameInput = document.getElementById("player-name-input");
       const warning = document.getElementById("name-warning");
       const startBtn = document.getElementById("start-btn");
 
-      const checkName = debounce(async () => {
-        const val = nameInput.value.trim() || "Anonymous";
+      const checkName = debounce(async (val) => {
+        if (!val) {
+          warning.style.display = "none";
+          startBtn.disabled = true;
+          startBtn.style.opacity = "0.5";
+          startBtn.style.cursor = "not-allowed";
+          return;
+        }
         const alreadyPlayed = isNameTaken(val) || await checkNameInSheet(val);
-
         if (alreadyPlayed) {
-          warning.textContent = "⚠️ This name has already completed the challenge. Try a different name.";
+          warning.textContent = "\u26A0\uFE0F This name has already completed the challenge. Try a different name.";
           warning.style.display = "block";
           startBtn.disabled = true;
           startBtn.style.opacity = "0.5";
@@ -567,13 +670,33 @@
         }
       }, 300);
 
-      nameInput.addEventListener("input", checkName);
+      nameInput.addEventListener("input", () => {
+        const val = nameInput.value.trim();
+        // Instantly grey out if empty, then debounce the sheet check
+        if (!val) {
+          warning.style.display = "none";
+          startBtn.disabled = true;
+          startBtn.style.opacity = "0.5";
+          startBtn.style.cursor = "not-allowed";
+        }
+        checkName(val);
+      });
     }
 
     async function startGame() {
       const nameInput = document.getElementById("player-name-input");
       const enteredName = nameInput ? nameInput.value.trim() : "";
-      playerName = enteredName || "Anonymous";
+
+      if (!enteredName) {
+        const warning = document.getElementById("name-warning");
+        if (warning) {
+          warning.textContent = "\u26A0\uFE0F Please enter your name before starting.";
+          warning.style.display = "block";
+        }
+        return;
+      }
+
+      playerName = enteredName;
 
       // Final validation — localStorage + preloaded sheet list, then live check as fallback
       let alreadyPlayed = isNameTaken(playerName);
@@ -738,8 +861,31 @@
             <div class="stat-label">Your Rank</div>
           </div>
         </div>
-        <div class="sheet-status" id="sheet-status"></div>
-        <button class="btn btn-success" id="copy-btn" onclick="copyShareText('${rank.replace(/'/g, "\\'")}')">📋 Copy Result to Share in Comments</button>
+        
+        <div style="background: rgba(255,255,255,0.6); border: 1px solid rgba(20,83,45,0.15); border-radius: 22px; padding: 16px 20px; margin-bottom: 16px;">
+          <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #14532D; font-weight: 700; margin-bottom: 12px;">Rank Legend</p>
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            ${[
+              { r: "Vault Phantom \uD83D\uDC7B",     t: "Under 15s"  },
+              { r: "Master Safecracker \u26A1",       t: "16 – 25s"  },
+              { r: "Midnight Sprinter \uD83E\uDD42",  t: "26 – 35s"  },
+              { r: "Holiday Sleuth \uD83D\uDD75\uFE0F", t: "36 – 45s" },
+              { r: "Festive Rookie \uD83C\uDF84",     t: "46s+"      }
+            ].map(item => {
+              const isYours = item.r === rank;
+              return `<div style="display:flex; justify-content:space-between; align-items:center; padding: 7px 12px; border-radius: 12px; background: ${isYours ? 'linear-gradient(135deg, rgba(20,83,45,0.12), rgba(190,18,60,0.1))' : 'transparent'}; border: ${isYours ? '1px solid rgba(20,83,45,0.25)' : '1px solid transparent'};">
+                <span style="font-size:0.88rem; font-weight:${isYours ? '700' : '500'}; color:${isYours ? '#14532D' : '#6B7280'};">${item.r}</span>
+                <span style="font-size:0.8rem; font-weight:600; color:${isYours ? '#BE123C' : '#9CA3AF'};">${item.t}${isYours ? ' ✓' : ''}</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>        <div style="background: linear-gradient(135deg, rgba(20,83,45,0.07), rgba(190,18,60,0.07)); border: 1.5px solid rgba(20,83,45,0.3); border-radius: 22px; padding: 20px 24px; text-align: center; margin-bottom: 20px;">
+          <div style="font-size: 1.6rem; margin-bottom: 8px;">&#127877; &#127794; &#129346;</div>
+          <p style="font-size: 1.15rem; font-weight: 800; color: #14532D; margin-bottom: 4px;">Merry Christmas!</p>
+          <p style="font-size: 1.1rem; font-weight: 700; color: #BE123C; margin-bottom: 10px;">&amp; a Happy New Year 2027 &#127878;</p>
+          <p style="font-size: 0.9rem; color: #6B7280; margin: 0; line-height: 1.5;">Wishing you joy, laughter, and plenty of trivia wins in the year ahead. Thank you for playing! &#127876;</p>
+        </div><div class="sheet-status" id="sheet-status"></div>
+        <button class="btn btn-success" id="copy-btn" onclick="copyShareText('${rank.replace(/'/g, "\\'")}')">📋 Copy My Result</button>
       `;
     }
 
@@ -764,7 +910,7 @@
       const text = `🔓 ${playerName} cracked The Midnight Vault (Code: 2027) in ${finalTimeFormatted} and earned "${rank}"! Can you beat that time? 🎄🥂`;
       navigator.clipboard.writeText(text).then(() => {
         const btn = document.getElementById("copy-btn");
-        btn.textContent = "✅ Copied! Paste it in the comments!";
+        btn.textContent = "✅ Copied!";
       });
     }
 
